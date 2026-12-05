@@ -41,7 +41,6 @@
     border: 1px solid var(--fun-line);
     box-shadow: var(--fun-shadow-lg);
     color: var(--fun-text);
-    transform: scale(0.9);
     transition: transform var(--transition-slow) ease;
 }
 .sch-overlay.is-open .sch-card { transform: scale(1); }

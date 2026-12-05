@@ -13,10 +13,19 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 function eventsByDate() {
     const map = new Map();
     for (const ev of SCHEDULE_EVENTS) {
+        if (!ev.date) continue;
         if (!map.has(ev.date)) map.set(ev.date, []);
         map.get(ev.date).push(ev);
     }
     return map;
+}
+
+const WEEKLY = SCHEDULE_EVENTS.filter((e) => e.weekday !== undefined && !e.date);
+
+function eventsOf(byDate, key, date) {
+    const weekly = WEEKLY.filter((e) => e.weekday === date.getDay()
+        && (!e.from || key >= e.from) && (!e.until || key <= e.until));
+    return [...(byDate.get(key) ?? []), ...weekly];
 }
 
 export const SchedulePanel = {
@@ -113,7 +122,7 @@ export const SchedulePanel = {
             const d = new Date(y, m, 1 - offset + i);
             const inMonth = d.getMonth() === m;
             const key = keyOf(d.getFullYear(), d.getMonth(), d.getDate());
-            const events = inMonth ? (byDate.get(key) ?? []) : [];
+            const events = inMonth ? eventsOf(byDate, key, d) : [];
             cells.push(this._cellHtml(d.getDate(), key, inMonth, key === todayKey, events, i));
         }
         this._el.querySelector('#sch-grid').innerHTML = cells.join('');

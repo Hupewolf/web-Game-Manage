@@ -14,7 +14,8 @@ function inDays(n) {
 }
 
 export const SCHEDULE_EVENTS = [
-    { weekday: 0, type: 'activity', title: 'Họp tuần', time: '20:00', desc: 'Tổng kết tuần và chia việc tuần mới.' },
+    { weekday: 0, type: 'activity', title: 'Họp tuần dự án', time: '20:00', desc: 'Tổng kết tuần và chia việc tuần mới.' },
+    { weekday: 3, type: 'activity', title: 'Họp Product Discovery', time: '20:30', desc: 'Tổng kết tuần qua đã làm gì.' },
     { date: inDays(2),  type: 'deadline', title: 'Nộp báo cáo tuần',       time: '23:59',       desc: 'Nộp bản tổng kết công việc trong tuần.' },
     { date: '2026-11-20',  type: 'event',    title: 'Boss tuần xuất hiện',    time: '20:00',       desc: 'Cả server cùng đánh boss, có thưởng coin.' },
     { date: inDays(5),  type: 'activity', title: 'Luyện tập kỹ năng',      time: '17:30 – 18:30', desc: 'Buổi luyện tập chung cho cả nhóm.' },
