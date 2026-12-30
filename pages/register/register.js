@@ -1,6 +1,13 @@
 import { API_BASE } from "../../share/accountApi.js";
+import { TUTORIAL_DEFAULTS } from "../../share/tutorial.js";
 
 const form = document.getElementById("register-form");
+
+// Tên: 2-30 ký tự, chữ (có dấu), số, khoảng trắng. MSSV: đúng 8 số
+const NAME_REGEX = /^[\p{L}\p{M}\p{N} ]{2,30}$/u;
+const MSSV_REGEX = /^\d{8}$/;
+// Mật khẩu: ít nhất 6 ký tự, không có khoảng trắng
+const PASSWORD_REGEX = /^\S{6,}$/;
 
 // Kiểm tra MSSV đã có trên API chưa
 async function isMssvTaken(mssv) {
@@ -24,6 +31,7 @@ async function createAccount({ name, mssv, password }) {
         lifespan: { years: 1, months: 0 },
         contribution: { current: 0, max: 100 },
         inbox: [],
+        ...TUTORIAL_DEFAULTS,
         transactions: [],
     };
 
@@ -39,13 +47,21 @@ async function createAccount({ name, mssv, password }) {
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
+    const name = document.getElementById("name").value.trim().replace(/\s+/g, " ").normalize("NFC");
     const mssv = document.getElementById("mssv").value.trim();
     const password = document.getElementById("password").value;
     const button = form.querySelector("button");
 
-    if (!name) {
-        alert("Vui lòng nhập tên!");
+    if (!NAME_REGEX.test(name)) {
+        alert("Tên dài 2-30 ký tự, chỉ gồm chữ, số và khoảng trắng!");
+        return;
+    }
+    if (!MSSV_REGEX.test(mssv)) {
+        alert("MSSV phải gồm đúng 8 chữ số!");
+        return;
+    }
+    if (!PASSWORD_REGEX.test(password)) {
+        alert("Mật khẩu ít nhất 6 ký tự và không có khoảng trắng!");
         return;
     }
 

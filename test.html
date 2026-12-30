@@ -4,53 +4,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./component/tutorial/tutorial.css">
     <link rel="stylesheet" href="test.css">
     <title>Document</title>
 </head>
 
 <body>
-    <!-- From Uiverse.io by Pradeepsaranbishnoi -->
 
-    <div class="container">
+    <section class="tut__panel" aria-labelledby="tut-title">
+        <div class="tut__content">
+            <h2 id="tut-title">Chào mừng đến BCN City</h2>
+            <h4>Châm ngôn cày cuốc để vượt nghèo.</h3>
+            <h3>Giới thiệu sơ lượt</h3>
+            <p>Từ rất lâu, thế giới này được hình thành bởi những người luôn tò mò về những điều chưa biết. Họ không ngừng khám phá, học hỏi và sử dụng tri thức để tạo ra những điều mới mẻ.
 
-
-        <div class="de">
-
-
-            <div class="den">
-
-
-                <hr class="line">
-                <hr class="line">
-                <hr class="line">
-
-
-                <div class="switch">
-
-                    <label for="switch_off"><span>OFF</span></label>
-                    <label for="switch_1"><span>1</span></label>
-                    <label for="switch_2"><span>2</span></label>
-                    <label for="switch_3"><span>3</span></label>
-
-                    <input type="radio" checked name="switch" id="switch_off">
-                    <input type="radio" name="switch" id="switch_1">
-                    <input type="radio" name="switch" id="switch_2">
-                    <input type="radio" name="switch" id="switch_3">
-
-                    <div class="light"><span></span></div>
-
-                    <div class="dot"><span></span></div>
-
-                    <div class="dene">
-                        <div class="denem">
-                            <div class="deneme"></div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+                thời gian, những người có chung khát vọng đã tập hợp lại, xây dựng nên các cộng đồng và cùng nhau phát triển thành phố.
+                <br>
+                Một trong những nơi đó là thành phố BCN.
+                <br>
+                Cố gắng sinh tồn giúp bạn trưởng thành hơn.
+            </p>
+            <h3>Luật chơi cơ bản</h3>
+            <ul>
+                <li><b>Coin:</b> là tiền trong game, dùng để mua đồ ở cửa hàng.</li>
+                <li><b>Sinh tồn:</b> để ý coin với sức lực của nhân vật.</li>
+                <li><b>Nhiệm vụ:</b> hoàn thành để nhận thêm phần thưởng.</li>
+            </ul>
+            <h3>Một vài lời nhắn đến người mới</h3>
+            <p>
+                Không phải ai bắt đầu cũng có sẵn kiến thức hay kỹ năng.
+                <br>
+                Bạn có thể chưa biết lập trình, chưa từng làm dự án hoặc chưa biết mình phù hợp với lĩnh vực nào.
+                <br>
+                Điều đó hoàn toàn bình thường.
+                <br>
+                BCN City không yêu cầu bạn phải trở thành một người giỏi ngay từ đầu. Nhưng hãy chủ động học hỏi, nghiêm túc với những gì mình làm và không ngừng tiến bộ.
+                <br>
+                Hành trình của bạn được tạo nên từ chính những gì bạn lựa chọn thực hiện.
+                <br>
+                Chúc bạn có một hành trình đáng nhớ tại BCN City!
+            </p>
+            <div class="tut__gift">Gia đình cấp vốn: tặng bạn ${REWARD} coin để bắt đầu cuộc hành trình!</p>
         </div>
-    </div>
+        <p class="tut__error" role="alert"></p>
+        <div class="outer-tut__claim"><button type="button" class="tut__claim">Nhận ${REWARD} coin</button></div>
+    </section>
+
 </body>
 
 </html>

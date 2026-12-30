@@ -125,7 +125,8 @@ export const DashboardPanel = {
         const coin = state.survival?.coin ?? 0;
         const missionsDone = 1; // demo: nhiệm vụ đã hoàn thành hôm nay
         const missionsTotal = 3;
-        const cardImg = state.profile?.cardImage || MEMBER_CARD_IMG;
+        const account = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        const cardImg = account.card_image || state.profile?.cardImage || MEMBER_CARD_IMG;
         // url() trong biến CSS bị tính theo vị trí file .css, nên đổi sang đường dẫn tuyệt đối theo trang
         const cardUrl = cardImg ? new URL(cardImg, document.baseURI).href : '';
         const initial = (name.trim()[0] || '?').toUpperCase();
@@ -181,7 +182,7 @@ export const DashboardPanel = {
                                 <div class="dboard-member-card" role="img" aria-label="${cardImg ? 'Thẻ thành viên' : 'Thẻ thành viên đang chờ cập nhật'}">
                                     ${cardImg ? '' : '<span class="dboard-member-card__status">Chưa có thẻ</span>'}
                                 </div>
-                                <p class="dboard-member-note"><i></i><span>Thẻ chính thức sẽ tự thay thế khung này khi được cấp.</span></p>
+                                
                             </div>
                         </section>
                         <section class="dboard-panel dboard-profile-panel" aria-labelledby="dboard-profile-title">
@@ -191,7 +192,7 @@ export const DashboardPanel = {
                             </div>
                             <div class="dboard-panel__body">
                                 <div class="dboard-profile">
-                                    <div class="dboard-profile__avatar">${cardImg ? '' : initial}</div>
+                                    <div class="dboard-profile__avatar" style="${account.card_avatar ? `background: url('${account.card_avatar}') center / cover` : ''}">${cardImg ? '' : initial}</div>
                                     <div class="dboard-profile__info">
                                         <div class="dboard-profile__name">${name}</div>
                                         <span class="dboard-profile__tier">${tier}</span>
@@ -380,10 +381,25 @@ export const DashboardPanel = {
     show() {
         const el = this._root();
         if (!el) return;
+        this._refreshCard(el);
         this._open = true;
         el.classList.add('dboard-root--open');
         el.setAttribute('aria-hidden', 'false');
         this._emit();
+    },
+
+    _refreshCard(el) {
+        const account = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (account.card_image) {
+            el.querySelector('.ipad-main')?.style.setProperty('--member-card-img', `url('${account.card_image}')`);
+            el.querySelector('.dboard-member-card')?.setAttribute('aria-label', 'Thẻ thành viên');
+            el.querySelector('.dboard-member-card__status')?.remove();
+        }
+        const avatar = el.querySelector('.dboard-profile__avatar');
+        if (avatar && account.card_avatar) {
+            avatar.style.background = `url('${account.card_avatar}') center / cover`;
+            avatar.style.color = 'transparent';
+        }
     },
 
     hide() {
