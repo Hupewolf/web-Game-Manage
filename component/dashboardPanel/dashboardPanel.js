@@ -381,10 +381,25 @@ export const DashboardPanel = {
     show() {
         const el = this._root();
         if (!el) return;
+        this._refreshCard(el);
         this._open = true;
         el.classList.add('dboard-root--open');
         el.setAttribute('aria-hidden', 'false');
         this._emit();
+    },
+
+    _refreshCard(el) {
+        const account = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (account.card_image) {
+            el.querySelector('.ipad-main')?.style.setProperty('--member-card-img', `url('${account.card_image}')`);
+            el.querySelector('.dboard-member-card')?.setAttribute('aria-label', 'Thẻ thành viên');
+            el.querySelector('.dboard-member-card__status')?.remove();
+        }
+        const avatar = el.querySelector('.dboard-profile__avatar');
+        if (avatar && account.card_avatar) {
+            avatar.style.background = `url('${account.card_avatar}') center / cover`;
+            avatar.style.color = 'transparent';
+        }
     },
 
     hide() {

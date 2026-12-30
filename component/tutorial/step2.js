@@ -2,6 +2,7 @@
 import { getCurrentUser } from '../../share/roles.js';
 import { mutateAccount } from '../shopPanel/shopService.js';
 import { playDialogue } from '../dialogue/dialogue.js';
+import { showStepThree } from './step3.js';
 
 const COLORS = ['#2f80ed', '#e8566f', '#27ae60', '#f2994a', '#8e5bd9', '#FF0000', '#111111'];
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
@@ -31,6 +32,7 @@ export function showStepTwo() {
             done = true;
             dialog.close();
             dialog.remove();
+            showStepThree();
         }));
     }, { once: true });
 }

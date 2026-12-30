@@ -7,6 +7,7 @@ export function playDialogue(container, id) {
     const lines = DIALOGUES[id];
     container.innerHTML = `
         <img class="dlg__portrait" alt="" hidden>
+        <div class="dlg__avatar" hidden></div>
         <div class="dlg__box">
             <span class="dlg__name"></span>
             <p class="dlg__text"></p>
@@ -14,6 +15,7 @@ export function playDialogue(container, id) {
         </div>
     `;
     const portrait = container.querySelector('.dlg__portrait');
+    const avatar = container.querySelector('.dlg__avatar');
     const name = container.querySelector('.dlg__name');
     const text = container.querySelector('.dlg__text');
     const next = container.querySelector('.dlg__next');
@@ -31,15 +33,19 @@ export function playDialogue(container, id) {
         const line = lines[index];
         const speaker = SPEAKERS[line.speaker];
         const isPlayer = line.speaker === 'player';
-        name.textContent = speaker.name || getCurrentUser()?.name || 'Bạn';
+        const user = getCurrentUser();
+        name.textContent = speaker.name || user?.name || 'Bạn';
         name.classList.toggle('is-player', isPlayer);
-        if (speaker.portrait) {
+        portrait.hidden = isPlayer;
+        avatar.hidden = !isPlayer;
+        if (isPlayer) {
+            // Chưa có ảnh thì hiện chữ cái đầu của tên
+            avatar.style.backgroundImage = user?.card_avatar ? `url('${user.card_avatar}')` : '';
+            avatar.textContent = user?.card_avatar ? '' : (user?.name?.trim()[0] || '?').toUpperCase();
+        } else {
             portrait.src = speaker.portrait;
             portrait.alt = speaker.name;
-            portrait.hidden = false;
         }
-        // Người chơi nói thì nhân vật đang đứng mờ đi
-        portrait.classList.toggle('is-dim', !speaker.portrait);
 
         let i = 0;
         text.textContent = '';
