@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #7ec8ff;
+    font-family: var(--beVietnamPro);
+}
+
+.welcome {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4vh;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.welcome__bg {
+    position: absolute;
+    inset: 0;
+    background: url("../../img/welcomeScreen/bg.webp") center / cover no-repeat;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.welcome__logo {
+    position: relative;
+    width: auto;
+    max-width: 90vw;
+    height: min(52vh, 440px);
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(20, 40, 90, 0.35));
+    clip-path: inset(-10% 50% -10% 50%);
+}
+
+.welcome__play {
+    position: relative;
+    padding: 18px 36px;
+    border: 4px solid #2b2d6e;
+    border-radius: 20px;
+    background: linear-gradient(#ffe259, #ffa21f 55%, #ff8a00);
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.6), 0 8px 0 #2b2d6e, 0 16px 24px rgba(20, 40, 90, 0.4);
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 900;
+    text-shadow: 0 2px 0 #2b2d6e, 2px 0 0 #2b2d6e, -2px 0 0 #2b2d6e, 0 -2px 0 #2b2d6e;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 1. nền hiện → 2. logo mở từ giữa ra 2 bên → 3. nút rơi xuống */
+.welcome.is-ready .welcome__bg {
+    opacity: 1;
+}
+
+.welcome.is-ready .welcome__logo {
+    animation: logo-open 0.9s 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.welcome.is-ready .welcome__play {
+    animation: btn-drop 0.8s 1.7s ease-out forwards;
+}
+
+.welcome__play:hover {
+    filter: brightness(1.08);
+}
+
+.welcome__play:active {
+    translate: 0 6px;
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.6), 0 2px 0 #2b2d6e;
+}
+
+.welcome__play:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 4px;
+}
+
+@keyframes logo-open {
+    to {
+        clip-path: inset(-10% -10% -10% -10%);
+    }
+}
+
+@keyframes btn-drop {
+    0% {
+        opacity: 0;
+        visibility: visible;
+        transform: translateY(-50px);
+    }
+    65% {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome.is-ready .welcome__logo,
+    .welcome.is-ready .welcome__play {
+        animation-duration: 1s;
+        animation-delay: 0.5s;
+    }
+}
