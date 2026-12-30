@@ -50,14 +50,37 @@
     cursor: pointer;
 }
 
-.dlg__portrait {
-    transition: filter 0.2s;
+.dlg__avatar {
+    position: fixed;
+    right: 8%;
+    bottom: 32%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(55dvh, 60vw, 420px);
+    aspect-ratio: 1;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    background: #3b6fb5 center / cover;
+    color: #fff;
+    font-size: 96px;
+    font-weight: 900;
+    animation: dlg-zoom 0.35s ease-out;
 }
 
-.dlg__portrait.is-dim {
-    filter: brightness(0.45);
+.dlg__avatar[hidden] {
+    display: none;
 }
 
 .dlg__name.is-player {
+    left: auto;
+    right: 18px;
     background: linear-gradient(90deg, #7cc4ff, #8ef0c8);
+}
+
+@keyframes dlg-zoom {
+    from {
+        transform: scale(0.3);
+        opacity: 0;
+    }
 }

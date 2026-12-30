@@ -19,9 +19,27 @@ export const DIALOGUES = {
     cardReady: [
         { speaker: 'landlord', text: 'Xong rồi nè, thẻ ID thành phố của em đã làm xong.' },
         { speaker: 'player', text: 'Em cảm ơn chị đã làm thẻ giúp em ạ!' },
-        { speaker: 'landlord', text: 'Có gì đâu. Giờ chị chỉ em cái điện thoại nha.' },
+        { speaker: 'landlord', text: 'Có gì đâu. Giờ nó đã nằm trong điện thoại của em rồi đó.' },
+        { speaker: 'player', text: 'Quào xịn quớ!' },
         { speaker: 'landlord', text: 'Trong đó có thẻ thành viên và hồ sơ cá nhân của em.' },
         { speaker: 'landlord', text: 'Coin của em thì xem ở Ví Coin, còn nhiều ứng dụng khác nữa.' },
+        { speaker: 'landlord', text: 'Cho em biết 1 bí mật là em có thể chuyển Coin, mua food ở discord á nha.' },
+        { speaker: 'landlord', text: '/trasfer là chuyển coin nè; /balance để xem số dư; /food status để xem trạng thái food nè; vào cafe để mua food nữa nha.' },
         { speaker: 'landlord', text: 'Em mở lên xem thử đi, xem xong thì đóng lại.', action: 'Xem điện thoại' },
+    ],
+    notification: [
+        { speaker: 'landlord', text: 'Đây là chuông thông báo. Tin mới trong thành phố sẽ nằm ở đây.' },
+        { speaker: 'landlord', text: 'Em mở ra xem thử đi, xem xong thì bấm ra ngoài để đóng.', action: 'Xem thông báo' },
+    ],
+    coin: [
+        { speaker: 'landlord', text: 'Còn đây là số coin của em.' },
+        { speaker: 'landlord', text: 'Coin dùng để mua đồ, nhớ chi tiêu cho khéo nha.' },
+    ],
+    schedule: [
+        { speaker: 'landlord', text: 'Nút này là lịch trình, em xem lịch hoạt động ở đây.' },
+    ],
+    mission: [
+        { speaker: 'landlord', text: 'Ngay dưới lịch trình là nhiệm vụ hôm nay.' },
+        { speaker: 'landlord', text: 'Làm xong nhiệm vụ thì em được thưởng thêm. Chúc em vui ở BCN City!', action: 'Xong' },
     ],
 };

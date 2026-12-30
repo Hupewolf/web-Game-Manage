@@ -4,6 +4,8 @@ import { getCurrentUser } from '../../share/roles.js';
 import { mutateAccount, coinOf, ShopError } from '../shopPanel/shopService.js';
 
 import { showStepTwo } from './step2.js';
+import { showStepThree } from './step3.js';
+import { showStepFour } from './step4.js';
 
 const REWARD = 200;
 
@@ -130,7 +132,7 @@ function showStepOne() {
 async function start() {
     const local = getCurrentUser();
     if (localStorage.getItem('isLoggedIn') !== 'true' || !local?.id) return;
-    if (local.tutorial_step >= 2) return;
+    if (local.tutorial_step >= 4) return;
 
     // Lấy trạng thái mới nhất (có thể đã làm ở máy khác)
     let state = local;
@@ -143,12 +145,14 @@ async function start() {
     if (state.has_claimed_beginner_reward) {
         const step = state.tutorial_step || 1;
         localStorage.setItem('currentUser', JSON.stringify({ ...local, has_claimed_beginner_reward: true, tutorial_step: step }));
-        if (step >= 2) return;
+        if (step >= 4) return;
     }
 
     await waitForLoader();
-    if (state.has_claimed_beginner_reward) showStepTwo();
-    else showStepOne();
+    if (!state.has_claimed_beginner_reward) showStepOne();
+    else if (state.tutorial_step === 3) showStepFour();
+    else if (state.tutorial_step === 2) showStepThree();
+    else showStepTwo();
 }
 
 start();

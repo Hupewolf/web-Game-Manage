@@ -246,8 +246,8 @@ function makeCard(dialog, onDone) {
         error.textContent = '';
 
         const small = document.createElement('canvas');
-        small.width = small.height = 160;
-        drawCover(small.getContext('2d'), avatar, 0, 0, 160);
+        small.width = small.height = 400;
+        drawCover(small.getContext('2d'), avatar, 0, 0, 400);
         const data = {
             card_image: canvas.toDataURL('image/jpeg', 0.8),
             card_avatar: small.toDataURL('image/jpeg', 0.8),

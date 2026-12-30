@@ -870,3 +870,29 @@
         transform: translateY(14px);
     }
 }
+
+/* ===== Step 4 ===== */
+.tut4__ring {
+    position: fixed;
+    z-index: 0;
+    border: 3px solid #ffd93d;
+    border-radius: 14px;
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+}
+
+.tut .dlg__portrait,
+.tut .dlg__box {
+    z-index: 1;
+}
+
+.tut--right .dlg__portrait {
+    left: auto;
+    right: 4%;
+}
+
+.tut--top .dlg__box {
+    top: 6%;
+    bottom: auto;
+    min-height: 0;
+}
