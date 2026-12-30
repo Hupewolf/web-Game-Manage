@@ -3,12 +3,15 @@ import { fetchAccount } from '../../share/accountApi.js';
 import { getCurrentUser } from '../../share/roles.js';
 import { mutateAccount, coinOf, ShopError } from '../shopPanel/shopService.js';
 
+import { showStepTwo } from './step2.js';
+
 const REWARD = 200;
 
 // Sửa luật chơi ở đây
 const GUIDE = `
     <h2 id="tut-title">Chào mừng đến BCN City</h2>
     <h4>Châm ngôn cày cuốc để vượt nghèo.</h4>
+    <div class="tut__divider" aria-hidden="true"><span>*</span></div>
     <h3>Giới thiệu sơ lượt</h3>
     <p>Từ rất lâu, thế giới này được hình thành bởi những người luôn tò mò về những điều chưa biết. Họ không ngừng khám phá, học hỏi và sử dụng tri thức để tạo ra những điều mới mẻ.
 
@@ -89,6 +92,7 @@ function showStepOne() {
         saveLocal();
         dialog.close();
         dialog.remove();
+        if ((getCurrentUser().tutorial_step || 1) === 1) showStepTwo();
     };
 
     // Không cho đóng bằng Esc khi chưa nhận thưởng
@@ -126,16 +130,25 @@ function showStepOne() {
 async function start() {
     const local = getCurrentUser();
     if (localStorage.getItem('isLoggedIn') !== 'true' || !local?.id) return;
-    if (local.has_claimed_beginner_reward) return;
+    if (local.tutorial_step >= 2) return;
 
+    // Lấy trạng thái mới nhất (có thể đã làm ở máy khác)
+    let state = local;
     try {
-        // Có thể đã nhận ở máy khác
-        if ((await fetchAccount(local.id)).has_claimed_beginner_reward) return saveLocal();
+        state = await fetchAccount(local.id);
     } catch (err) {
         console.warn('Chưa kiểm tra được trạng thái tân thủ:', err);
     }
+
+    if (state.has_claimed_beginner_reward) {
+        const step = state.tutorial_step || 1;
+        localStorage.setItem('currentUser', JSON.stringify({ ...local, has_claimed_beginner_reward: true, tutorial_step: step }));
+        if (step >= 2) return;
+    }
+
     await waitForLoader();
-    showStepOne();
+    if (state.has_claimed_beginner_reward) showStepTwo();
+    else showStepOne();
 }
 
 start();

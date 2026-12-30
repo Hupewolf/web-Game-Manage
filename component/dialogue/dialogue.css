@@ -1,0 +1,63 @@
+.dlg__portrait {
+    position: fixed;
+    left: 6%;
+    bottom: 0;
+    height: 90%;
+    max-width: 90vw;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+.dlg__box {
+    position: fixed;
+    left: 3.5%;
+    right: 3.5%;
+    bottom: 4%;
+    min-height: 24%;
+    padding: 28px 22px 46px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    background: rgba(12, 16, 30, 0.85);
+    color: #eef1f8;
+    cursor: pointer;
+}
+
+.dlg__name {
+    position: absolute;
+    top: -16px;
+    left: 18px;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8fab, #ffb35c);
+    color: #23121a;
+    font-weight: 800;
+}
+
+.dlg__text {
+    margin: 0;
+    font-size: clamp(16px, 2.3vw, 22px);
+    line-height: 1.55;
+}
+
+.dlg__next {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    border: none;
+    background: none;
+    color: #ffd93d;
+    font: 800 16px var(--beVietnamPro);
+    cursor: pointer;
+}
+
+.dlg__portrait {
+    transition: filter 0.2s;
+}
+
+.dlg__portrait.is-dim {
+    filter: brightness(0.45);
+}
+
+.dlg__name.is-player {
+    background: linear-gradient(90deg, #7cc4ff, #8ef0c8);
+}

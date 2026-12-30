@@ -426,25 +426,6 @@
     white-space: nowrap;
 }
 
-.dboard-member-note {
-    margin: 3px 2px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--tb-muted);
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.dboard-member-note i {
-    width: 8px;
-    height: 8px;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: var(--tb-yellow);
-    box-shadow: 0 0 0 5px rgba(255, 208, 79, 0.2);
-}
-
 /* ===== Hồ sơ (avatar + điểm danh / hoạt động / thành tựu) ===== */
 .dboard-profile {
     display: flex;
