@@ -1,4 +1,5 @@
 import { API_BASE } from "../../share/accountApi.js";
+import { TUTORIAL_DEFAULTS } from "../../share/tutorial.js";
 
 const form = document.getElementById("register-form");
 
@@ -24,6 +25,7 @@ async function createAccount({ name, mssv, password }) {
         lifespan: { years: 1, months: 0 },
         contribution: { current: 0, max: 100 },
         inbox: [],
+        ...TUTORIAL_DEFAULTS,
         transactions: [],
     };
 

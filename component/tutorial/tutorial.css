@@ -1,0 +1,413 @@
+
+/* ================================
+   BCN CITY - TUTORIAL UI
+================================ */
+
+.tut {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-family: var(--beVietnamPro);
+    color: #fff2d6;
+}
+
+.tut::backdrop {
+    background:
+        radial-gradient(ellipse at center, rgba(35, 22, 12, .45), rgba(0, 0, 0, .88));
+    backdrop-filter: blur(5px);
+}
+
+/* Notification button */
+
+.tut__hint {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 10;
+}
+
+.tut__news {
+    width: 76px;
+    height: 76px;
+    border: 4px solid #4a2b15;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffe9ad, #dba34e);
+    color: #603713;
+    font-size: 34px;
+    cursor: pointer;
+    box-shadow:
+        0 6px 0 #4a2b15,
+        0 10px 25px rgba(0, 0, 0, .4);
+    animation: tut-pulse 1.6s infinite;
+    transition: .2s ease;
+}
+
+.tut__news:hover {
+    transform: translateY(-5px) rotate(-4deg);
+    filter: brightness(1.1);
+}
+
+.tut__arrow {
+    color: #ffdc69;
+    font-size: 44px;
+    filter: drop-shadow(0 3px 4px #000);
+    animation: tut-point .7s ease-in-out infinite alternate;
+}
+
+.tut__hint[hidden],
+.tut__panel[hidden] {
+    display: none;
+}
+
+/* Main panel */
+
+.tut__panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(92vw, 620px);
+    max-height: 86dvh;
+
+    padding: 30px;
+    overflow-y: auto;
+
+    border: 4px solid #4b2b16;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 232, 183, .08),
+            transparent 40%
+        ),
+        linear-gradient(145deg, #93602f, #70431f 65%, #563017);
+
+    color: #fff1d1;
+
+    box-shadow:
+        0 0 0 3px #c08a4b,
+        0 0 0 7px #38200f,
+        inset 0 0 0 2px rgba(255, 218, 156, .2),
+        inset 0 12px 30px rgba(255, 255, 255, .05),
+        0 25px 70px rgba(0, 0, 0, .65);
+
+    animation: tut-appear .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Scrollbar */
+
+.tut__panel::-webkit-scrollbar {
+    width: 7px;
+}
+
+.tut__panel::-webkit-scrollbar-track {
+    background: #482a16;
+    border-radius: 10px;
+}
+
+.tut__panel::-webkit-scrollbar-thumb {
+    background: #d6a45e;
+    border: 1px solid #70431f;
+    border-radius: 10px;
+}
+
+.tut__panel {
+    scrollbar-width: thin;
+    scrollbar-color: #d6a45e #482a16;
+}
+
+/* Content */
+
+.tut__content {
+    line-height: 1.75;
+}
+
+/* Main title */
+
+.tut__content h2 {
+    margin: 0;
+    padding: 8px 0 12px;
+
+    color: #ffe39a;
+    text-align: center;
+
+    font-size: clamp(23px, 5vw, 30px);
+    font-weight: 900;
+    letter-spacing: .5px;
+
+    text-shadow:
+        2px 3px 0 #4a2913,
+        0 0 15px rgba(255, 203, 93, .25);
+}
+
+.tut__content h4 {
+    margin: 0 auto 24px;
+    padding: 7px 16px;
+
+    width: fit-content;
+
+    border: 1px solid rgba(255, 220, 151, .35);
+    border-radius: 30px;
+
+    background: rgba(54, 28, 12, .35);
+
+    color: #ffcf77;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Section headings */
+
+.tut__content h3 {
+    position: relative;
+
+    margin: 24px 0 12px;
+    padding: 9px 14px 9px 18px;
+
+    border-left: 4px solid #ffd36e;
+    border-radius: 0 8px 8px 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(49, 25, 10, .45),
+        transparent
+    );
+
+    color: #ffdf96;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Paragraph */
+
+.tut__content p {
+    margin: 10px 0;
+    padding: 0 8px;
+
+    color: #f8e8cc;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Lists */
+
+.tut__content ul {
+    margin: 10px 0;
+    padding: 0 0 0 30px;
+    list-style: none;
+}
+
+.tut__content li {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 10px 13px 10px 16px;
+
+    border: 1px solid rgba(255, 220, 151, .12);
+    border-radius: 9px;
+
+    background: rgba(48, 25, 12, .3);
+
+    color: #f9e8c8;
+    font-size: 13px;
+
+    transition: .2s ease;
+}
+
+.tut__content li::before {
+    content: "✦";
+    position: absolute;
+    left: -19px;
+    color: #ffda72;
+}
+
+.tut__content li:hover {
+    background: rgba(255, 209, 119, .1);
+    border-color: rgba(255, 220, 151, .4);
+}
+
+.tut__content li b {
+    color: #ffda83;
+}
+
+/* Beginner gift */
+
+.tut__gift {
+    position: relative;
+    margin-top: 24px;
+    padding: 17px 14px;
+
+    border: 2px dashed #ffcf56;
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 205, 72, .17),
+            rgba(115, 67, 20, .25)
+        );
+
+    color: #ffe58d;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+
+    text-shadow: 0 2px 3px rgba(0, 0, 0, .3);
+}
+
+/* Error message */
+
+.tut__error {
+    margin: 12px 0;
+    text-align: center;
+    color: #ffb4a8;
+    font-size: 13px;
+}
+
+/* Claim button */
+
+.outer-tut__claim {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 12px;
+}
+
+.tut__claim {
+    position: relative;
+    align-self: center;
+
+    padding: 13px 34px;
+
+    border: 3px solid #71400e;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        180deg,
+        #ffe994 0%,
+        #ffcb48 55%,
+        #e99a22 100%
+    );
+
+    box-shadow:
+        0 5px 0 #71400e,
+        0 9px 15px rgba(0, 0, 0, .3),
+        inset 0 2px 0 rgba(255, 255, 255, .6);
+
+    color: #57300c;
+    font: 900 16px var(--beVietnamPro);
+
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.tut__claim:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+
+    box-shadow:
+        0 8px 0 #71400e,
+        0 12px 20px rgba(0, 0, 0, .3);
+}
+
+.tut__claim:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #71400e;
+}
+
+.tut__claim:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* Animations */
+
+@keyframes tut-appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tut-point {
+    to {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes tut-pulse {
+    0% {
+        box-shadow:
+            0 6px 0 #4a2b15,
+            0 0 0 0 rgba(255, 217, 61, .65);
+    }
+
+    100% {
+        box-shadow:
+            0 6px 0 #4a2b15,
+            0 0 0 20px rgba(255, 217, 61, 0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .tut__panel {
+        width: 90vw;
+        max-height: 88dvh;
+        padding: 20px 16px;
+        border-width: 3px;
+    }
+
+    .tut__content p {
+        font-size: 13px;
+    }
+
+    .tut__content h3 {
+        font-size: 15px;
+    }
+
+    .tut__content li {
+        font-size: 12px;
+    }
+
+    .tut__news {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
+    }
+
+    .tut__hint {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tut__news,
+    .tut__arrow {
+        animation: none;
+    }
+
+    .tut__panel {
+        animation: none;
+    }
+}
