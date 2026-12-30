@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="../../share/ultis.css">
+    <title>Tạo tài khoản</title>
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Tạo tài khoản</h2>
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="name"><i class="fa-solid fa-user"></i> Tên</label>
+                    <input type="text" id="name" required maxlength="50" required placeholder="Nhập tên bạn nào">
+                </div>
+                <div class="input-group">
+                    <label for="mssv"><i class="fa-solid fa-id-badge"></i> MSSV</label>
+                    <input type="text" id="mssv" required maxlength="8" pattern="\d{8}" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Nhập MSSV (8 chữ số)">
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+                    <input type="password" id="password" required minlength="6" required placeholder="Ít nhất 6 ký tự">
+                </div>
+                <button type="submit" class="register-btn">Tạo tài khoản</button>
+            </form>
+            <p class="auth-switch">Đã có tài khoản? <a href="../login/login.html">Đăng nhập</a></p>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/c4edd7a73c.js" crossorigin="anonymous"></script>
+    <script type="module" src="register.js"></script>
+</body>
+
+</html>

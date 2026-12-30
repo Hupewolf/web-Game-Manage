@@ -7,12 +7,11 @@
 </head>
 <body>
     <script type="module">
-        import { Loader } from "./component/loader/loader.js";
-
         const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
         if (isLoggedIn) {
-            Loader.go("./pages/room/room.html", { replace: true, ms: 900, text: "Đang vào game..." });
-        } else {
+            window.location.replace("./pages/welcome/welcome.html");
+        } 
+        else {
             window.location.replace("./pages/login/login.html");
         }
     </script>

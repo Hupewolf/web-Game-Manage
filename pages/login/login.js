@@ -39,8 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.log("Đăng nhập thành công với user:", user.name);
                 localStorage.setItem("isLoggedIn", "true");
                 localStorage.setItem("currentUser", JSON.stringify(user)); 
-                const { Loader } = await import("../../component/loader/loader.js");
-                Loader.go("../room/room.html", { ms: 2000, text: "Đang vào game..." });
+                // const { Loader } = await import("../../component/loader/loader.js");
+                // Loader.go("../room/room.html", { ms: 2000, text: "Đang vào game..." });
+                window.location.href = "../welcome/welcome.html";
             } else {
                 alert("MSSV hoặc mật khẩu không chính xác!");
                 loginBtn.textContent = "Đăng nhập";

@@ -13,7 +13,7 @@
             <h2>Đăng nhập</h2>
             <form id="login-form">
                 <div class="input-group">
-                    <label for="mssv"><i class="fa-solid fa-user"></i> MSSV</label>
+                    <label for="mssv"><i class="fa-solid fa-id-badge"></i> MSSV</label>
                     <input type="text" id="mssv" name="mssv" pattern="[0-9]*" maxlength="8" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required placeholder="Nhập MSSV (8 chữ số)">
                 </div>
                 <div class="input-group">
@@ -22,6 +22,7 @@
                 </div>
                 <button type="submit" class="login-btn">Đăng nhập</button>
             </form>
+            <p class="auth-switch">Chưa có tài khoản? <a href="../register/register.html">Tạo tài khoản</a></p>
         </div>
     </div>
     <script src="https://kit.fontawesome.com/c4edd7a73c.js" crossorigin="anonymous"></script>
