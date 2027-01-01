@@ -1,3 +1,4 @@
+import { renderSavedCard } from '../tutorial/step2.js';
 import { ViCoinApp } from '../viCoinApp/viCoinApp.js';
 
 // Tiêu đề + icon trên thanh trạng thái khi mở app con
@@ -391,7 +392,12 @@ export const DashboardPanel = {
     _refreshCard(el) {
         const account = JSON.parse(localStorage.getItem('currentUser') || '{}');
         if (account.card_image) {
-            el.querySelector('.ipad-main')?.style.setProperty('--member-card-img', `url('${account.card_image}')`);
+            const apply = (src) => el.querySelector('.ipad-main')?.style.setProperty('--member-card-img', `url('${src}')`);
+            apply(account.card_image);
+            // Vẽ lại theo UI mới nhất, lỗi thì giữ ảnh đã lưu
+            if (account.card_avatar) {
+                renderSavedCard(account).then(apply).catch((err) => console.warn('Không vẽ lại được thẻ:', err));
+            }
             el.querySelector('.dboard-member-card')?.setAttribute('aria-label', 'Thẻ thành viên');
             el.querySelector('.dboard-member-card__status')?.remove();
         }

@@ -53,6 +53,19 @@ function drawCover(ctx, img, x, y, size) {
     ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, x, y, size, size);
 }
 
+// Vẽ lại thẻ từ dữ liệu đã lưu, nên sửa drawCard là mọi thẻ cũ đổi theo
+export async function renderSavedCard(account) {
+    const avatar = new Image();
+    avatar.src = account.card_avatar;
+    await avatar.decode();
+    await document.fonts.ready;
+    const canvas = document.createElement('canvas');
+    canvas.width = 720;
+    canvas.height = 480;
+    drawCard(canvas, account, account.card_color || COLORS[0], avatar);
+    return canvas.toDataURL('image/jpeg', 0.9);
+}
+
 function drawCard(canvas, user, color, avatar) {
     const ctx = canvas.getContext('2d');
     const font = (size, weight = 700) => `${weight} ${size}px 'Be Vietnam Pro', sans-serif`;
