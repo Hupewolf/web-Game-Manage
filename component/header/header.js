@@ -99,62 +99,30 @@ export const GameHeader = {
 			
 		el.innerHTML = `
 			<div class="header__left">
-				<div class="inner-header__left-avatar"></div>
-				<div class="inner-header__left">
-					<div class="header__player-card" id="user-profile-toggle">
-						<div class="header__avatar" style="background:${bgColor};">
-							${avatarInner}
-						</div>
-						<div class="header__info">
-							<div class="header__name-row">
-								<span class="header__name">${state.name}</span>
-								<button class="header__edit-btn" id="header-edit-btn" aria-label="Đổi tên nhân vật">
-									${ICON.pencil}
-								</button>
-							</div>
-							<div class="header__chips">
-								<span class="header__chip header__chip--tier">${profile.tier ?? ''}</span>
-								<span class="header__chip header__chip--id">ID ${profile.id ?? '000000'}</span>
-							</div>
-							<div class="header__level-row">
-								<div class="header__xp-track">
-									<div class="header__xp-fill" style="width:${xpPct}%"></div>
-								</div>
-								<span class="header__xp-text">${fmt(xp.current)} / ${fmt(xp.max)}</span>
-							</div>
-						</div>
-						<div class="dropdown-menu" id="user-dropdown">
-							<button class="dropdown-item" id="rename-btn">
-								${ICON.pencil} Đổi tên nhân vật
-							</button>
-							<button class="dropdown-item dropdown-item--danger" id="logout-btn">
-								${ICON.logout} Đăng xuất
-							</button>
-						</div>
+				<div class="header__player-card cozy-profile" id="user-profile-toggle">
+					<div class="cozy-profile__avatar" style="background:${bgColor};">${avatarInner}</div>
+					<div>
+						<strong class="header__name">${state.name}</strong>
+						<small>Cư dân BCN · #${profile.id ?? '000000'}</small>
+					</div>
+					<div class="dropdown-menu" id="user-dropdown">
+						<button class="dropdown-item" id="rename-btn">${ICON.pencil} Đổi tên nhân vật</button>
+						<button class="dropdown-item dropdown-item--danger" id="logout-btn">${ICON.logout} Đăng xuất</button>
 					</div>
 				</div>
-			</div>	
+			</div>
 
-			<div class="header__right">
-				<div class="header__wallet">
-					<div class="wallet-pill" data-currency="coin">
-						<img class="wallet-pill__icon" src="../../img/icon/UCoin.svg" alt="Coin">
-						<span class="wallet-pill__value" id="wallet-coin">${fmt(s.coin)}</span>
-					</div>
-
-					
+			<div class="header__right cozy-right">
+				<div class="cozy-utilities">
+					<div class="cozy-stat"><strong id="hud-time">--:--</strong><small id="hud-date"></small></div>
+					<div class="cozy-stat" data-currency="coin"><strong id="wallet-coin">${fmt(s.coin)}</strong><small>Coin hiện có</small></div>
 				</div>
-
-			
-
 				<button class="header__icon-btn notification-btn" aria-label="Thông báo">
 					${ICON.bell}
 					<span class="header__badge${unread ? '' : ' header__badge--hidden'}" id="noti-badge">${unread}</span>
 				</button>
-
-				<button class="header__icon-btn dashboard-trigger-btn" id="dashboard-trigger-btn"
-					aria-label="Mở bảng quản lý" aria-expanded="false">
-					${ICON.list}
+				<button class="header__icon-btn dashboard-trigger-btn" id="dashboard-trigger-btn" aria-label="Mở điện thoại" aria-expanded="false">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
 				</button>
 			</div>
 		`;

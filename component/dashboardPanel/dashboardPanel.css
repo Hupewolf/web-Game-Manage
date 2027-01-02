@@ -61,16 +61,6 @@
     transform: translateX(-50%) translateY(0) scale(1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dboard-root {
-        transition: opacity 0.12s linear, visibility 0.12s linear;
-        transform: translateX(-50%);
-    }
-
-    .dboard-root.dboard-root--open {
-        transform: translateX(-50%);
-    }
-}
 
 .dboard-root * {
     pointer-events: auto;

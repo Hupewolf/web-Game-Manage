@@ -1,92 +1,57 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <style id="gl-gate">html{background:#fff}body{visibility:hidden}</style>
-        <script>setTimeout(function(){var s=document.getElementById("gl-gate");if(s)s.remove()},20000)</script>
-        <link rel="stylesheet" href="./room.css" />
-        <link rel="stylesheet" href="./mission.css" />
-        <link rel="stylesheet" href="../../share/ultis.css" />
-        <link rel="stylesheet" href="../../component/header/header.css" />
-        <link rel="stylesheet" href="../../component/footer/footer.css">
-        <link rel="stylesheet" href="../../component/personalItem/personalItem.css">
-        <link rel="stylesheet" href="../../component/navButton/navbutton.css">
-        <link rel="stylesheet" href="../../component/phoneModal/phonemodal.css">
-        <link rel="stylesheet" href="../../component/missionApp/missionApp.css">
-        <link rel="stylesheet" href="../../component/notification/notification.css">
-        <link rel="stylesheet" href="../../component/dashboardPanel/dashboardPanel.css">
-        <link rel="stylesheet" href="../../component/viCoinApp/viCoinApp.css">
-        <link rel="stylesheet" href="../../component/schedulePanel/schedulePanel.css">
-        <link rel="stylesheet" href="../../component/tutorial/tutorial.css">
-        <link rel="stylesheet" href="../../component/dialogue/dialogue.css">
-        <title>My Room</title>
-    </head>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCN City — Phòng của bạn</title>
+<link rel="stylesheet" href="../city/city.css">
+<link rel="stylesheet" href="../room/room.css">
+<link rel="stylesheet" href="../room/windowScene.css">
+<link rel="stylesheet" href="../room/roomCleaning.css">
+<link rel="stylesheet" href="../room/roomSkins.css">
+<link rel="stylesheet" href="../../share/gameFeatures.css">
+<link rel="stylesheet" href="../../share/friendVisits.css">
+<link rel="stylesheet" href="../city/city-scene.css">
+<link rel="stylesheet" href="../../share/sceneTransition.css">
+<link rel="stylesheet" href="../../share/uiMotion.css">
+<link rel="stylesheet" href="../../share/coastal.css">
+<link rel="stylesheet" href="../room/pcOS.css">
+<link rel="stylesheet" href="../../component/tutorial/tutorial.css">
+<link rel="stylesheet" href="../../component/dialogue/dialogue.css">
 
-<body>
-    <div id="web">
-        <header id="game-header"></header>
-        <!-- <div class="main-character"></div> -->
-        <!-- Bảng quản lý (component mới) — nằm giữa trang, giữa header và footer -->
-        <div id="dashboard-panel-slot" class="dboard-root" aria-hidden="true"></div>
-        <div class="main">
-            <button class="schedule-icon-btn" id="schedule-icon" aria-label="Mở lịch trình">
-                <i class="g-icon calender-icon"></i>
-            </button>
-            <div class="outer-box minimized">
-        
-                <button class="mission-icon-btn" id="mission-icon">
-                    <div class="g-icon calender-icon"></div>
-                </button>
-                <div class="box collapsed" id="mission-box">
-                    <div class="head-box">
-                        <div class="title">NHIỆM VỤ HÔM NAY</div>
-                        <div class="g-icon calender-icon" id="mission-close"></div>
-                    </div>
-                    <div class="mission-list">
-                        <div class="mission-card">
-                            <div class="icon">
-                                <div class="g-icon gift-icon"></div>
-                            </div>
-                            <div class="text">
-                                <div class="info">Đăng nhập hàng ngày</div>
-                                <div class="index"><img src="../../img/icon/UCoin.svg"> x100</div>
-                            </div>
-                            <div class="frequency tick">1/1 <img src="../../img/icon/check.png"></div>
-                        </div>
-                        <div class="mission-card">
-                            <div class="icon">
-                                <div class="g-icon target-icon"></div>
-                            </div>
-                            <div class="text">
-                                <div class="info">Hoàn thành 3 nhiệm vụ</div>
-                                <div class="index"><img src="../../img/icon/UCoin.svg"> x200</div>
-                            </div>
-                            <div class="frequency">2/3</div>
-                        </div>
-                        <div class="mission-card">
-                            <div class="icon">
-                                <div class="g-icon book-icon"></div>
-                            </div>
-                            <div class="text">
-                                <div class="info">Học tập 30 phút</div>
-                                <div class="index"><img src="../../img/icon/flash.png"> x50</div>
-                            </div>
-                            <div class="frequency">18/30</div>
-                        </div>
-                    </div>
-                    <button class="watch-all">XEM TẤT CẢ</button>
-                </div>
-            </div>
-
-        </div>
-        <footer></footer>
+</head>
+<body data-page="room">
+<div id="screen">
+  <div id="web">
+    <div class="stage" id="stage">
+      <div class="bg" id="room-bg"></div>
+      <div id="layout" class="layer"></div>
+      <div id="overlay" class="overlay" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></section></div>
+      <div id="toast" class="toast" role="status"></div>
     </div>
-
-
-        <script src="https://kit.fontawesome.com/c4edd7a73c.js" crossorigin="anonymous"></script>
-        <script type="module" src="../../component/footer/footer.js"></script>
-        <script type="module" src="./home.js"></script>
-        <script type="module" src="../../component/tutorial/tutorial.js"></script>
-    </body>
+  </div>
+</div>
+<script src="../city/player.js"></script>
+<script src="../../share/resizeGame.js"></script>
+<script src="../../share/sceneTransition.js"></script>
+<script src="../../share/uiMotion.js"></script>
+<script src="../../share/testClock.js"></script>
+<script src="../city/city.js"></script>
+<script src="../room/room.js"></script>
+<script src="../room/windowScene.js"></script>
+<script src="../room/roomCleaning.js"></script>
+<script src="../room/roomSkinData.js"></script>
+<script src="../room/roomSkins.js"></script>
+<script src="../room/learningShelf.js"></script>
+<script src="../../share/adminTasks.js"></script>
+<script src="../../share/scheduleAlarm.js"></script>
+<script src="../../share/friendVisits.js"></script>
+<script src="../../share/coastalArt.js"></script>
+<script src="../room/kitchen.js"></script>
+<script src="../city/beach.js"></script>
+<script src="../../share/coastalWorld.js"></script>
+<script src="../room/pcOS.js"></script>
+<script src="../../share/bankUI.js"></script>
+<script src="../../share/gameStart.js"></script>
+<script type="module" src="../../component/tutorial/tutorial.js"></script>
+</body>
 </html>

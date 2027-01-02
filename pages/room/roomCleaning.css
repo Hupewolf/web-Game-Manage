@@ -1,0 +1,26 @@
+.room-add-day{min-height:50px;border:1px solid #dfd2ad;border-radius:13px;padding:8px 13px;background:#f3e6c9;color:#89673f;font-size:16px;font-weight:800;white-space:nowrap;transition:background .18s,scale .16s}
+.room-add-day:hover{background:#fff2d2;scale:1.025}
+.room-add-day:not(.hotspot):active{transform:scale(.96)}
+/* Empty aquarium after a missed feeding day. */
+.life-fish-empty{padding:17px 18px;border:1px solid #e9d6c3;border-radius:14px;background:#f8e9dc;color:#8f6658;font-weight:700;font-size:17px;line-height:1.5}
+.life-tank.is-empty .life-food{display:none!important}
+.market-counter.grocery .market-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.market-counter.grocery .market-item{padding:12px 12px 15px;min-height:330px}
+.market-counter.grocery .market-item>.market-icon{width:150px;height:155px}
+.market-counter.grocery .market-item>strong{font-size:22px}
+.market-counter.grocery .market-item>span:not(.market-icon):not(.market-select-mark){font-size:15px;min-height:53px}
+.market-fish-art{display:flex;align-items:center;justify-content:center;gap:3px}
+.market-fish-art img{width:48%;height:auto;object-fit:contain}
+/* Trash is placed in the room's original 1920x1080 coordinates. */
+.room-trash-layer,.room-trash-pieces{position:absolute;inset:0;pointer-events:none;z-index:8}
+.room-trash-piece{position:absolute;width:68px;height:49px;border:0;padding:0;background:transparent;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(var(--turn));filter:drop-shadow(2px 3px 2px #44362965);z-index:1}
+.room-trash-piece:hover,.room-trash-piece.picked{filter:drop-shadow(0 0 5px #fff8cb)}
+.room-trash-piece.dragging{cursor:grabbing;z-index:10}
+.room-trash-piece.throwing{pointer-events:none;animation:trash-throw .3s ease-in forwards}
+@keyframes trash-throw{to{transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) translate(var(--throw-x),var(--throw-y)) rotate(150deg) scale(.15);opacity:.25}}
+.room-trash-bin{position:absolute;pointer-events:auto;z-index:3;left:1390px;top:723px;width:83px;height:100px;background:transparent;border:0;cursor:pointer;padding:0;overflow:visible}
+.night .room-trash-piece,.night .room-trash-bin{filter:brightness(.78) saturate(.83)}
+.skin-edit .room-trash-layer{display:none}
+/* Keep the drag transform even while the global pressed-button rule is active. */
+button.room-trash-piece:not(.hotspot):active{transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(var(--turn))}
+button.room-trash-bin:not(.hotspot):active{transform:translateY(1px)}

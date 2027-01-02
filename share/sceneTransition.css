@@ -1,0 +1,43 @@
+/* Lightweight scene fade — no extra image, no progress animation on fast loads. */
+.scene-transition {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: rgba(26, 26, 26, .18);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: #fff9e8;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+.scene-transition.is-active { visibility: visible; pointer-events: auto; }
+.scene-transition.is-visible { opacity: 1; }
+.scene-transition.is-active:not(.is-visible) { transition-duration: 170ms; }
+.scene-transition__waiting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 24px;
+    border-radius: 18px;
+    background: rgba(25, 25, 25, .48);
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 130ms ease;
+}
+.scene-transition.is-waiting .scene-transition__waiting { opacity: 1; }
+.scene-transition__spinner {
+    display: block;
+    width: 34px;
+    height: 34px;
+    border: 3px solid #fff9e849;
+    border-top-color: #f3d5a0;
+    border-radius: 50%;
+}
+.scene-transition.is-waiting .scene-transition__spinner { animation: bcn-scene-spin .8s linear infinite; }
+@keyframes bcn-scene-spin { to { transform: rotate(360deg); } }

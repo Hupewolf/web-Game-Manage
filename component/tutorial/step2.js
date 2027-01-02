@@ -4,7 +4,7 @@ import { mutateAccount } from '../shopPanel/shopService.js';
 import { playDialogue } from '../dialogue/dialogue.js';
 import { showStepThree } from './step3.js';
 
-const COLORS = ['#2f80ed', '#e8566f', '#27ae60', '#f2994a', '#8e5bd9', '#FF0000', '#111111'];
+const COLORS = ['#33796e', '#2f80ed', '#e8566f', '#27ae60', '#f2994a', '#8e5bd9', '#FF0000', '#111111'];
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
 
 export function showStepTwo() {
@@ -68,123 +68,33 @@ export async function renderSavedCard(account) {
 
 function drawCard(canvas, user, color, avatar) {
     const ctx = canvas.getContext('2d');
-    const font = (size, weight = 700) => `${weight} ${size}px 'Be Vietnam Pro', sans-serif`;
-    const roundRect = (x, y, w, h, r) => {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.arcTo(x + w, y, x + w, y + h, r);
-        ctx.arcTo(x + w, y + h, x, y + h, r);
-        ctx.arcTo(x, y + h, x, y, r);
-        ctx.arcTo(x, y, x + w, y, r);
-        ctx.closePath();
-    };
-
-    // Nền gradient theo màu đã chọn, đổ về xanh đêm
-    const bg = ctx.createLinearGradient(0, 0, 720, 480);
-    bg.addColorStop(0, color);
-    bg.addColorStop(1, '#14163a');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 720, 480);
-
-    // Họa tiết vòng tròn mờ
-    ctx.save();
-    ctx.globalAlpha = 0.14;
-    ctx.fillStyle = '#fff';
-    [[640, 60, 150], [680, 420, 110], [60, 450, 90]].forEach(([x, y, r]) => {
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-    });
-    ctx.restore();
-
-    // Tiêu đề thẻ
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.font = font(32, 800);
-    ctx.fillStyle = '#fff';
-    ctx.fillText('BCN CITY · THẺ CƯ DÂN', 80, 64);
-
-    // Đường kẻ vàng dưới tiêu đề
-    const line = ctx.createLinearGradient(36, 0, 684, 0);
-    line.addColorStop(0, '#ffd166');
-    line.addColorStop(1, 'rgba(255, 209, 102, 0)');
-    ctx.fillStyle = line;
-    ctx.fillRect(36, 84, 648, 4);
-
-    // Ảnh đại diện tròn, viền vàng
-    const ax = 150;
-    const ay = 225;
-    const ar = 92;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(ax, ay, ar, 0, Math.PI * 2);
-    ctx.clip();
-    if (avatar) {
-        drawCover(ctx, avatar, ax - ar, ay - ar, ar * 2);
-    } else {
-        ctx.fillStyle = 'rgba(255, 255, 255, .22)';
-        ctx.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
-        ctx.fillStyle = '#fff';
-        ctx.font = font(84, 900);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('?', ax, ay + 4);
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-    }
+    const font = (size, weight=700) => `${weight} ${size}px 'Be Vietnam Pro', Arial, sans-serif`;
+    const gradient=ctx.createLinearGradient(0,0,720,480);
+    gradient.addColorStop(0,color);
+    gradient.addColorStop(1,'#285b55');
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,720,480);
+    ctx.save();ctx.strokeStyle='rgba(229,231,200,.3)';ctx.lineWidth=3;
+    for(const r of [120,154,190]){ctx.beginPath();ctx.arc(720,450,r,0,Math.PI*2);ctx.stroke();}
     ctx.restore();
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = '#ffd166';
-    ctx.beginPath();
-    ctx.arc(ax, ay, ar + 3, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Nội dung thẻ: họ tên / MSSV / ID
-    [['ID', user.id], ['HỌ VÀ TÊN', user.name], ['MSSV', user.mssv]].forEach(([label, value], i) => {
-        const y = 148 + i * 78;
-        ctx.fillStyle = '#ffd166';
-        ctx.font = font(18, 800);
-        ctx.fillText(label, 292, y);
-        ctx.fillStyle = '#fff';
-        ctx.font = font(i === 0 ? 36 : 30, 800);
-        ctx.fillText(String(value || '—'), 292, y + 38, 392);
-    });
-
-    // Huy hiệu TÂN THỦ dưới ảnh
-    const pill = ctx.createLinearGradient(56, 348, 244, 396);
-    pill.addColorStop(0, '#ffe9a8');
-    pill.addColorStop(1, '#ffb703');
-    ctx.fillStyle = pill;
-    roundRect(56, 348, 188, 48, 24);
-    ctx.fill();
-    ctx.fillStyle = '#5b3a00';
-    ctx.font = font(22, 900);
-    ctx.textAlign = 'center';
-    ctx.fillText('TÂN THỦ', 150, 380);
-    ctx.textAlign = 'left';
-
-    // Chip vàng + sao trang trí
-    const chip = ctx.createLinearGradient(292, 352, 372, 404);
-    chip.addColorStop(0, '#ffe9a8');
-    chip.addColorStop(1, '#ffb703');
-    ctx.fillStyle = chip;
-    roundRect(292, 352, 80, 52, 10);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(120, 72, 0, .55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(292, 378);
-    ctx.lineTo(372, 378);
-    ctx.moveTo(332, 352);
-    ctx.lineTo(332, 404);
-    ctx.stroke();
-
-    // Dải màu cuối thẻ
-    const strip = ctx.createLinearGradient(0, 0, 720, 0);
-    strip.addColorStop(0, '#ffd166');
-    strip.addColorStop(1, color);
-    ctx.fillStyle = strip;
-    ctx.fillRect(0, 456, 720, 24);
+    ctx.fillStyle='#e5f4e4';ctx.font=font(25,800);ctx.fillText('THẺ CƯ DÂN BCN',40,60);
+    ctx.strokeStyle='#e5f4e4';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(624,34,55,38,6);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(624,47);ctx.lineTo(679,47);ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.roundRect(40,112,185,185,38);ctx.clip();
+    ctx.fillStyle='#f7d6bd';ctx.fillRect(40,112,185,185);
+    if(avatar)drawCover(ctx,avatar,40,112,185);
+    else{ctx.fillStyle='#935d4c';ctx.font=font(86,800);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',132,205);}
+    ctx.restore();
+    ctx.strokeStyle='#fff0d7';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(40,112,185,185,38);ctx.stroke();
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillStyle='#fff8e9';ctx.font=font(38,800);ctx.fillText(String(user.name||'Người chơi'),255,158,422);
+    ctx.fillStyle='#e1f0e1';ctx.font=font(27,650);ctx.fillText('BCN #'+String(user.id||'—'),255,205,420);
+    ctx.fillText('MSSV: '+String(user.mssv||'—'),255,252,420);
+    ctx.strokeStyle='rgba(220,238,224,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(40,345);ctx.lineTo(680,345);ctx.stroke();
+    ctx.fillStyle='#e7f3e1';ctx.font=font(26,650);ctx.fillText('BCN City',40,405);
+    ctx.font=font(26,800);ctx.textAlign='right';ctx.fillText('Cư dân mới',680,405);
 }
 
 function makeCard(dialog, onDone) {
@@ -278,6 +188,7 @@ function makeCard(dialog, onDone) {
         }
         burstConfetti(dialog, confirm);
         await flyToPhone(dialog, canvas, data.card_image);
+        document.dispatchEvent(new Event("tutorial:account-change"));
         onDone();
     });
 }
