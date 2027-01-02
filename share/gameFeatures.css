@@ -1,0 +1,41 @@
+/* Calendar administration and study shelf, consistent with BCN's warm paper panels. */
+.task-admin-entry{width:100%;margin-bottom:12px;min-height:42px;font-size:17px}
+.task-form{display:grid;gap:15px;padding:24px 30px!important;max-height:760px;overflow:auto}
+.task-form-intro{padding:15px 17px;background:#e5eddf;border-radius:14px;color:#3d6555}
+.task-form-intro strong{font-size:21px}.task-form-intro p{font-size:15px;margin:7px 0 0}
+.task-form label,.learning-add label{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:750;color:#43675a}
+.task-form input,.task-form select,.task-form textarea,.learning-add input{width:100%;min-height:47px;border:1px solid #d7dcca;border-radius:10px;background:#fffdf4;padding:11px 12px;color:#304e44;font:inherit;font-weight:500;box-sizing:border-box}
+.task-form textarea{resize:vertical;min-height:100px}
+.task-time-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.task-form-footer{display:flex;justify-content:flex-end;gap:12px}
+.task-error{color:#9c5547;background:#f9e6da;border-radius:10px;padding:10px;font-size:15px}
+.learning-shell{width:1130px!important;max-height:850px;overflow:hidden;background:#fff9eb}
+.learning-content{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;padding:24px 28px 28px;min-height:560px;max-height:700px;overflow:auto;color:#35584c}
+.learning-add{display:flex;flex-direction:column;gap:13px;background:#f2eddf;border-radius:18px;padding:20px}
+.learning-add h3,.learning-list h3{margin:0;font-size:24px}
+.learning-add .btn{min-height:44px}
+.learning-or{font-size:14px;text-align:center;color:#7a897c;margin:4px 0}
+.learning-file{padding:11px;border:1px dashed #93a58e;border-radius:10px;background:#faf7e9}
+.learning-file input{font-size:13px;padding:5px;min-height:auto;border:0;background:transparent}
+.learning-file span,.learning-note{font-size:13px;color:#6c8175;line-height:1.5;margin:0}
+.learning-list{min-width:0;display:flex;flex-direction:column;gap:15px}
+.learning-list-head{display:flex;align-items:center;justify-content:space-between}.learning-list-head span{font-size:15px;color:#73887a}
+.learning-scroll{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:570px}
+.learning-card{display:flex;align-items:center;gap:12px;border:1px solid #e4ddca;border-radius:13px;padding:13px;background:#fffdf5;min-width:0}
+.learning-card-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#dce9da;color:#497465}
+.learning-card>div:nth-child(2){min-width:0;flex:1}.learning-card strong,.learning-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.learning-card strong{font-size:18px}.learning-card small{font-size:13px;color:#7a8b7e;margin-top:4px}
+.learning-card-actions{display:flex;gap:8px;align-items:center;flex:none}
+.learning-card-actions a,.learning-card-actions button{font-size:14px;color:#41745f;text-decoration:none;background:#e1ecde;border:0;border-radius:9px;padding:10px;cursor:pointer;font-weight:750}
+.learning-card-actions .learning-delete{background:#f2e4da;color:#a36d58}.learning-delete svg{width:19px;height:19px}
+.learning-empty{height:260px;display:grid;place-content:center;text-align:center;color:#829686}.learning-empty svg{margin:auto;width:48px;height:48px}
+#web .stage .learning-shell{flex:none;scale:var(--fit,1)}
+/* The alarm is outside layout so room/city redraws never interrupt it. */
+.schedule-alarm[hidden]{display:none!important}
+.schedule-alarm{position:absolute;right:36px;top:calc(125px + var(--cut,0px));z-index:10001;display:flex;gap:13px;align-items:center;max-width:455px;padding:14px 19px;background:#fff4d7;border:2px solid #e0b36d;border-radius:19px;color:#745027;box-shadow:0 7px 24px #38261155;cursor:pointer;text-align:left}
+.schedule-alarm strong{font-size:20px;display:block;overflow-wrap:anywhere}.schedule-alarm small{display:block;margin-top:5px;font-size:14px;color:#926e43}
+.alarm-clock{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f5d998;color:#96602a;animation:alarm-shake .65s infinite}
+.alarm-clock svg{width:33px;height:33px}
+@keyframes alarm-shake{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(-15deg)}30%,60%,90%{transform:rotate(16deg)}}
+.quest-tracker .qt-empty{font-size:15px;margin:5px 0 8px 34px;color:inherit;opacity:.78}
+
+#web .stage .task-shell{flex:none;scale:var(--fit,1)}

@@ -641,9 +641,6 @@
     80% { transform: translateX(5px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cook-flame, .cook-flame i, .cook-spark, .cook-steam span, .cook-floater, .cook-bubble { animation: none; }
-}
 
 
 /* ===== Mini game nhớ màu (colorMemoryGame.js) — hiện dạng cửa sổ giữa màn hình ===== */

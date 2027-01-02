@@ -26,9 +26,15 @@ export function pointAt(dialog, target, onClick) {
         <i class="fa-solid fa-arrow-up tut3__arrow" aria-hidden="true"></i>
     `;
     const spot = dialog.querySelector('.tut3__spot');
-    const r = target.getBoundingClientRect();
-    Object.assign(spot.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-    Object.assign(dialog.querySelector('.tut3__arrow').style, { left: `${r.left + r.width / 2}px`, top: `${r.bottom + 12}px` });
+    const place = () => {
+        const current = target.id ? document.getElementById(target.id) || target : target;
+        const r = current.getBoundingClientRect();
+        Object.assign(spot.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+        Object.assign(dialog.querySelector('.tut3__arrow').style, { left: `${r.left + r.width / 2}px`, top: `${r.bottom + 12}px` });
+    };
+    place();
+    window.addEventListener('resize', place);
+    dialog.addEventListener('close', () => window.removeEventListener('resize', place), { once: true });
     spot.addEventListener('click', (e) => {
         e.stopPropagation();
         onClick();

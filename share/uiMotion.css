@@ -1,0 +1,48 @@
+/* UI motion: short, transform-based effects. The stage resize scale stays separate. */
+.modal.room-shell,
+.modal.mem-shell,
+.modal.life-shell { animation: none; }
+
+.modal.ui-panel-enter {
+    transform-origin: center center;
+    animation: bcn-panel-pop 280ms cubic-bezier(.2,.8,.2,1) both;
+}
+.modal.room-shell.ui-panel-enter { transform-origin: center bottom; }
+@keyframes bcn-panel-pop {
+    0% { opacity: 0; transform: translateY(14px) scale(.94); }
+    72% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+    100% { opacity: 1; transform: none; }
+}
+
+/* Slide the entire phone, not its individual apps. Individual translate does not
+   replace the --fit scale applied by resizeGame on a shorter screen. */
+.modal.phone-shell {
+    translate: 0 0;
+    transition: translate 360ms cubic-bezier(.18,.83,.25,1);
+    will-change: translate;
+}
+.overlay.phone-open { transition: background-color 240ms ease; }
+.modal.phone-shell.ui-phone-from,
+.modal.phone-shell.ui-phone-out { translate: 0 calc(100% + 160px); }
+.overlay.phone-open.ui-phone-from,
+.overlay.phone-open.ui-phone-out { background-color: transparent; }
+.modal.phone-shell.ui-phone-from,
+.overlay.phone-open.ui-phone-from { transition: none; }
+.modal.phone-shell.ui-phone-out {
+    transition: translate 270ms cubic-bezier(.52,.05,.82,.45);
+    pointer-events: none;
+}
+.overlay.phone-open.ui-phone-out { transition-duration: 270ms; }
+
+/* The existing right-hand building panel bounces gently from below its anchor. */
+.city-info { animation: none; }
+.city-info.ui-city-info-enter {
+    transform-origin: right bottom;
+    animation: bcn-city-info-hop 330ms cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes bcn-city-info-hop {
+    0% { opacity: 0; transform: translateY(35px) scale(.96); }
+    68% { opacity: 1; transform: translateY(-6px) scale(1.012); }
+    100% { opacity: 1; transform: none; }
+}
+

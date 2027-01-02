@@ -1,0 +1,207 @@
+/* ===== Nền theo giờ thực ===== */
+body {
+    background-image: url("../../img/background/BackgroundDay.png");
+}
+
+body.is-night {
+    background-image: url("../../img/background/backgroundNight.png");
+}
+
+/* ===== Header ===== */
+#game-header {
+    padding: 22px 28px;
+}
+
+.cozy-profile,
+.cozy-utilities,
+#game-header .header__icon-btn {
+    border: 1px solid #ffffffb5;
+    background: #fff9eef0;
+    box-shadow: 0 8px 24px #3d2d1620;
+    color: #31564d;
+}
+
+.cozy-profile {
+    min-width: 0;
+    margin-left: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 24px 12px 12px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.cozy-profile__avatar {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    overflow: hidden;
+    color: #fff;
+    font-weight: 800;
+}
+
+.cozy-profile__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cozy-profile strong {
+    display: block;
+    font-size: 20px;
+}
+
+.cozy-profile small {
+    color: #6b7d73;
+    font-size: 14px;
+}
+
+.cozy-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.cozy-utilities {
+    display: flex;
+    align-items: center;
+    height: 78px;
+    padding: 9px 14px;
+    border-radius: 25px;
+}
+
+.cozy-stat {
+    min-width: 150px;
+    padding: 0 16px;
+}
+
+.cozy-stat + .cozy-stat {
+    border-left: 1px solid #decdb5;
+}
+
+.cozy-stat strong {
+    display: block;
+    font-size: 21px;
+}
+
+.cozy-stat small {
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+#game-header .header__icon-btn {
+    width: 79px;
+    height: 78px;
+    border-radius: 24px;
+}
+
+#game-header .header__icon-btn svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* ===== Bảng điện thoại (trang chủ). App con vẫn giữ khung ngang ===== */
+.dboard-root:has(.dboard-card[data-view="home"]) {
+    width: min(420px, 94vw);
+}
+
+.dboard-root:has([data-view="home"]) .dboard-device {
+    padding: 11px;
+    border-radius: 62px;
+    background: #26332f;
+}
+
+.dboard-root:has([data-view="home"]) .dboard-screen {
+    border-radius: 51px;
+}
+
+.dboard-card[data-view="home"] {
+    gap: 8px;
+    padding-bottom: 30px;
+    background: radial-gradient(ellipse at 78% 2%, #e2f2de 0%, transparent 38%), linear-gradient(165deg, #f9f7e9, #fff9ef 55%, #f1ece0);
+}
+
+.dboard-card[data-view="home"] .ipad-status-bar {
+    padding: 16px 28px 0;
+}
+
+.dboard-card[data-view="home"] .ipad-body {
+    display: block;
+    overflow-y: auto;
+}
+
+.dboard-card[data-view="home"] .dboard-rail,
+.dboard-card[data-view="home"] .dboard-panel__head,
+.dboard-card[data-view="home"] .dboard-feature__sub {
+    display: none;
+}
+
+.dboard-card[data-view="home"] .ipad-main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 6px 20px;
+    overflow: visible;
+}
+
+.dboard-card[data-view="home"] .dboard-panel {
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+}
+
+.dboard-card[data-view="home"] .dboard-menu-panel {
+    order: 1;
+}
+
+.dboard-card[data-view="home"] .dboard-profile-panel {
+    order: 2;
+}
+
+.dboard-card[data-view="home"] .dboard-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 8px;
+}
+
+.dboard-card[data-view="home"] .dboard-feature {
+    width: 100%;
+    align-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.dboard-card[data-view="home"] .dboard-feature__icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+}
+
+.dboard-card[data-view="home"] .dboard-feature__label {
+    font-size: 12px;
+    color: #31534a;
+}
+
+/* Thanh home dưới đáy điện thoại */
+.dboard-card[data-view="home"]::after {
+    content: "";
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    translate: -50% 0;
+    width: 118px;
+    height: 6px;
+    border-radius: 999px;
+    background: #9eb1a4;
+}

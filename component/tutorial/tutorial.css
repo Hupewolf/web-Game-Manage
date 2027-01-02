@@ -822,19 +822,6 @@
     will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    .tut2__maker::after,
-    .tut2__card,
-    .tut2__shine,
-    .tut2__maker .tut__claim::after {
-        animation: none;
-    }
-
-    .tut2__card {
-        transition: none;
-    }
-}
 
 @keyframes tut2-pulse {
     0% {

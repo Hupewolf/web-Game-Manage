@@ -102,10 +102,3 @@ body {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .welcome.is-ready .welcome__logo,
-    .welcome.is-ready .welcome__play {
-        animation-duration: 1s;
-        animation-delay: 0.5s;
-    }
-}

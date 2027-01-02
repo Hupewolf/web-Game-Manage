@@ -479,16 +479,6 @@
     box-shadow: 0 12px 24px rgba(79, 142, 247, 0.45);
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    .header__player-card,
-    .header__icon-btn,
-    .wallet-pill__add,
-    .header__xp-fill,
-    .dropdown-menu {
-        transition: none;
-    }
-}
 
 /* Khoảng trống giữa thẻ người chơi và ví/nút bên phải cho click xuyên qua,
    để bấm được các vật thể nằm dưới header (vd: các toà nhà trên trang outSide). */

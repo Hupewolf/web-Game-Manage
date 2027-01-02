@@ -5,7 +5,6 @@ import { mutateAccount, coinOf, ShopError } from '../shopPanel/shopService.js';
 
 import { showStepTwo } from './step2.js';
 import { showStepThree } from './step3.js';
-import { showStepFour } from './step4.js';
 
 const REWARD = 200;
 
@@ -50,6 +49,7 @@ const GUIDE = `
 function saveLocal() {
     const user = getCurrentUser();
     localStorage.setItem('currentUser', JSON.stringify({ ...user, has_claimed_beginner_reward: true, tutorial_step: 1 }));
+    document.dispatchEvent(new Event('tutorial:account-change'));
 }
 
 // Đợi màn loading đóng hẳn
@@ -132,25 +132,37 @@ function showStepOne() {
 async function start() {
     const local = getCurrentUser();
     if (localStorage.getItem('isLoggedIn') !== 'true' || !local?.id) return;
-    if (local.tutorial_step >= 4) return;
+    
 
+    const frame = document.getElementById('web');
+    if (frame) frame.inert = true;
     // Lấy trạng thái mới nhất (có thể đã làm ở máy khác)
     let state = local;
     try {
         state = await fetchAccount(local.id);
     } catch (err) {
+        if (err.status === 404) {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            location.replace('../login/login.html');
+            return;
+        }
         console.warn('Chưa kiểm tra được trạng thái tân thủ:', err);
     }
 
+    if (frame) frame.inert = false;
     if (state.has_claimed_beginner_reward) {
         const step = state.tutorial_step || 1;
-        localStorage.setItem('currentUser', JSON.stringify({ ...local, has_claimed_beginner_reward: true, tutorial_step: step }));
-        if (step >= 4) return;
+        localStorage.setItem('currentUser', JSON.stringify({ ...local, ...state, has_claimed_beginner_reward: true, tutorial_step: step }));
+        document.dispatchEvent(new Event('tutorial:account-change'));
+        if (step >= 3 || state.has_completed_tutorial) {
+            document.dispatchEvent(new Event('tutorial:complete'));
+            return;
+        }
     }
 
     await waitForLoader();
     if (!state.has_claimed_beginner_reward) showStepOne();
-    else if (state.tutorial_step === 3) showStepFour();
     else if (state.tutorial_step === 2) showStepThree();
     else showStepTwo();
 }
